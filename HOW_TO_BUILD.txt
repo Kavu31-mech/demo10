@@ -1,0 +1,156 @@
+================================================================
+  MediCore – Hospital Management System (Pure C + SQLite3)
+================================================================
+
+FILES IN THIS FOLDER:
+  server.c        ← C backend server
+  sqlite3.c       ← SQLite3 amalgamation (included ✅)
+  sqlite3.h       ← SQLite3 header       (included ✅)
+  index.html      ← Full web frontend    (included ✅)
+
+MODULES:
+  ✅ Registration Module         (patient register, MRN, profiles)
+  ✅ EMR Module                  (vitals, diagnosis, treatment plan)
+  ✅ Scheduler Module            (doctor timetables, slot config)
+  ✅ Vaccination Module          (vaccine records, due dates)
+  ✅ Patient Communication       (SMS/email/internal messages)
+  ✅ Billing Module              (itemised bills, payments)
+  ✅ Insurance Module            (policies, claims submission)
+  ✅ Pharmacy Module             (inventory, prescriptions, dispense)
+  ✅ Appointment Management      (schedule, confirm, complete, cancel)
+  ✅ Dashboard / Admin Stats     (live stats, low-stock alerts)
+
+================================================================
+  STEP 1 – BUILD
+================================================================
+
+  Linux / macOS:
+    gcc server.c sqlite3.c -o medicore_server -lpthread -lm
+
+  Windows (MinGW):
+    gcc server.c sqlite3.c -o medicore_server.exe -lws2_32 -lpthread
+
+  Windows (MSVC x64 Native Tools Prompt):
+    cl server.c sqlite3.c /Fe:medicore_server.exe ws2_32.lib
+
+================================================================
+  STEP 2 – RUN
+================================================================
+
+  Linux/macOS:  ./medicore_server
+  Windows:      medicore_server.exe
+
+  Then open:  http://localhost:8080
+
+================================================================
+  LOGIN CREDENTIALS
+================================================================
+
+  Admin:  admin@medicore.in  /  admin@123
+
+  (Seed doctors also created with doctor@123 passwords)
+
+================================================================
+  DATABASE
+================================================================
+
+  File: medicore.db  (auto-created on first run)
+
+  Tables:
+    users                – staff accounts (admin/doctor/nurse/staff)
+    patients             – patient registry with MRN
+    doctors              – doctor profiles + specializations
+    appointments         – scheduled visits
+    emr                  – electronic medical records
+    doctor_schedules     – weekly availability / slots
+    vaccinations         – vaccine administration records
+    communications       – patient messages / reminders
+    bills                – itemised billing
+    insurance            – patient insurance policies
+    insurance_claims     – claim submissions & tracking
+    drugs                – pharmacy inventory
+    prescriptions        – doctor prescriptions (Rx)
+    prescription_items   – individual drug items per Rx
+    dispensing           – pharmacy dispensing records
+
+================================================================
+  API ENDPOINTS
+================================================================
+
+  Auth:
+    POST /api/auth/login
+    POST /api/auth/logout
+    GET  /api/auth/me
+
+  Registration:
+    GET  /api/patients          (list, ?q=search)
+    POST /api/patients          (register new)
+    GET  /api/patients/:id      (single patient)
+
+  Doctors:
+    GET  /api/doctors
+    POST /api/doctors
+
+  Appointments:
+    GET  /api/appointments
+    POST /api/appointments
+    PUT  /api/appointments/:id  (update status)
+
+  EMR:
+    GET  /api/emr               (?patient_id=N)
+    POST /api/emr
+
+  Scheduler:
+    GET  /api/schedules         (?doctor_id=N)
+    POST /api/schedules
+
+  Vaccination:
+    GET  /api/vaccinations      (?patient_id=N)
+    POST /api/vaccinations
+
+  Communication:
+    GET  /api/communications    (?patient_id=N)
+    POST /api/communications
+
+  Billing:
+    GET  /api/bills             (?patient_id=N)
+    POST /api/bills
+
+  Insurance:
+    GET  /api/insurance         (?patient_id=N)
+    POST /api/insurance
+    GET  /api/insurance/claims
+    POST /api/insurance/claims
+
+  Pharmacy:
+    GET  /api/pharmacy/drugs           (?q=search)
+    POST /api/pharmacy/drugs
+    GET  /api/pharmacy/prescriptions   (?patient_id=N)
+    POST /api/pharmacy/prescriptions
+    GET  /api/pharmacy/dispense
+    POST /api/pharmacy/dispense
+
+  Admin:
+    GET  /api/admin/stats
+
+================================================================
+  SEED DATA (auto-loaded on first run)
+================================================================
+
+  Doctors (5):
+    Dr. Arjun Sharma   – Cardiology
+    Dr. Priya Nair     – Pediatrics
+    Dr. Rahul Verma    – Orthopedics
+    Dr. Sunita Rao     – Gynecology
+    Dr. Kiran Mehta    – Neurology
+
+  Sample Patients (3):
+    MRN-001  Rajesh Kumar
+    MRN-002  Lakshmi Devi
+    MRN-003  Arun Patel
+
+  Drugs (8):
+    Amoxicillin, Paracetamol, Metformin, Amlodipine,
+    Pantoprazole, Azithromycin, Insulin Glargine, Cough Syrup
+
+================================================================
